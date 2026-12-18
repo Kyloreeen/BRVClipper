@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Clipper Brv · conectar</title>
+<style>body{font:17px/1.5 system-ui,-apple-system,sans-serif;max-width:600px;margin:40px auto;padding:0 16px;color:#1a1a1a;background:#fff}
+textarea{width:100%;box-sizing:border-box;height:120px;font:13px ui-monospace,Menlo,monospace;padding:8px}
+button{font:inherit;padding:12px 18px;margin-top:10px;background:#1a1a1a;color:#fff;border:0;width:100%}</style>
+</head><body>
+<h1>Casi listo</h1>
+<p id="msg">Copia esta dirección y pégala en la app (Cuentas → Conectar), en el paso 2.</p>
+<textarea id="u" readonly></textarea>
+<button id="c" type="button">Copiar</button>
+<p style="color:#666;font-size:14px">Esta página no guarda ni envía nada: solo te muestra la dirección para que la copies.</p>
+<script>
+const u=document.getElementById("u");u.value=location.href;
+if(new URLSearchParams(location.search).get("error"))document.getElementById("msg").textContent="No se dio permiso. Vuelve a la app e inténtalo otra vez.";
+document.getElementById("c").onclick=()=>{u.select();(navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).catch(()=>document.execCommand("copy"));document.getElementById("c").textContent="✓ Copiado"};
+</script>
+</body></html>
